@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meruva Pedda Babu — AI Agentic Engineer</title>
+  <meta name="description" content="AI Agentic Engineer specializing in LangChain, LangGraph, LLMs, RAG, and AWS Bedrock. 10 months production experience building scalable AI solutions." />
+  <style>
+    :root {
+      --bg: #0d0d0f;
+      --bg2: #13131a;
+      --bg3: #1a1a24;
+      --border: #2a2a38;
+      --accent: #7c6af7;
+      --accent2: #a78bfa;
+      --accent3: #38bdf8;
+      --green: #34d399;
+      --text: #e2e2f0;
+      --muted: #8888aa;
+      --tag-bg: #1e1e2e;
+      --tag-border: #3a3a55;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      line-height: 1.7;
+      font-size: 15px;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(13,13,15,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0 40px; height: 58px;
+    }
+    .nav-brand { font-weight: 700; font-size: 16px; color: var(--accent2); letter-spacing: 0.3px; }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 13.5px; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--text); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      text-align: center; padding: 100px 24px 60px;
+      background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(124,106,247,0.12) 0%, transparent 70%);
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%237c6af7' fill-opacity='0.03'%3E%3Ccircle cx='30' cy='30' r='1'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: rgba(124,106,247,0.12); border: 1px solid rgba(124,106,247,0.3);
+      color: var(--accent2); border-radius: 100px; padding: 5px 16px; font-size: 12.5px;
+      margin-bottom: 24px; font-weight: 500;
+    }
+    .dot { width: 7px; height: 7px; background: var(--green); border-radius: 50%; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.4;} }
+    h1 {
+      font-size: clamp(36px, 6vw, 64px); font-weight: 800; letter-spacing: -1.5px;
+      background: linear-gradient(135deg, #fff 0%, var(--accent2) 50%, var(--accent3) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      margin-bottom: 14px; line-height: 1.1;
+    }
+    .hero-sub {
+      font-size: clamp(16px, 2.5vw, 20px); color: var(--muted); max-width: 620px;
+      margin-bottom: 36px; font-weight: 400;
+    }
+    .hero-sub span { color: var(--accent2); font-weight: 600; }
+    .hero-badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 40px; }
+    .skill-pill {
+      background: var(--tag-bg); border: 1px solid var(--tag-border);
+      color: var(--text); border-radius: 100px; padding: 5px 14px; font-size: 12.5px;
+    }
+    .cta-row { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 11px 24px; border-radius: 10px; font-size: 14px; font-weight: 600;
+      text-decoration: none; transition: all 0.2s; cursor: pointer; border: none;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent2); transform: translateY(-1px); }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent2); }
+
+    /* SECTIONS */
+    section { padding: 80px 24px; max-width: 900px; margin: 0 auto; }
+    .section-label {
+      font-size: 11px; font-weight: 700; letter-spacing: 2px; color: var(--accent);
+      text-transform: uppercase; margin-bottom: 10px;
+    }
+    h2 { font-size: clamp(24px, 4vw, 36px); font-weight: 800; letter-spacing: -0.5px; margin-bottom: 40px; }
+    h2 span { color: var(--accent2); }
+
+    /* STATS */
+    .stats {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 16px; margin-bottom: 60px;
+    }
+    .stat {
+      background: var(--bg2); border: 1px solid var(--border); border-radius: 14px;
+      padding: 22px; text-align: center;
+    }
+    .stat-num { font-size: 32px; font-weight: 800; color: var(--accent2); line-height: 1; margin-bottom: 6px; }
+    .stat-label { font-size: 12px; color: var(--muted); }
+
+    /* EXPERIENCE */
+    .timeline { display: flex; flex-direction: column; gap: 20px; }
+    .job-card {
+      background: var(--bg2); border: 1px solid var(--border); border-radius: 16px;
+      padding: 26px 28px; transition: border-color 0.2s;
+      position: relative; overflow: hidden;
+    }
+    .job-card::before {
+      content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+      background: linear-gradient(to bottom, var(--accent), var(--accent3));
+    }
+    .job-card:hover { border-color: rgba(124,106,247,0.4); }
+    .job-top { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
+    .job-company { font-size: 17px; font-weight: 700; color: var(--text); }
+    .job-period {
+      font-size: 12px; color: var(--muted); background: var(--tag-bg);
+      border: 1px solid var(--tag-border); border-radius: 100px; padding: 3px 12px;
+    }
+    .job-role { font-size: 13px; color: var(--accent2); font-weight: 600; margin-bottom: 14px; }
+    .job-badge {
+      display: inline-block; font-size: 10.5px; background: rgba(52,211,153,0.1);
+      border: 1px solid rgba(52,211,153,0.3); color: var(--green); border-radius: 100px;
+      padding: 2px 10px; margin-left: 10px; font-weight: 600;
+    }
+    .job-card ul { padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+    .job-card li { font-size: 13.5px; color: #c0c0d8; }
+    .job-card li strong { color: var(--text); }
+
+    /* PROJECTS */
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; }
+    .project-card {
+      background: var(--bg2); border: 1px solid var(--border); border-radius: 16px;
+      padding: 24px; transition: all 0.2s; display: flex; flex-direction: column; gap: 12px;
+    }
+    .project-card:hover { border-color: rgba(124,106,247,0.4); transform: translateY(-2px); }
+    .project-icon { font-size: 28px; }
+    .project-title { font-size: 15px; font-weight: 700; }
+    .project-desc { font-size: 13px; color: var(--muted); flex: 1; line-height: 1.6; }
+    .project-metric {
+      font-size: 12px; font-weight: 700; color: var(--green);
+      background: rgba(52,211,153,0.08); border: 1px solid rgba(52,211,153,0.2);
+      border-radius: 8px; padding: 6px 12px;
+    }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag {
+      background: var(--tag-bg); border: 1px solid var(--tag-border);
+      color: var(--muted); border-radius: 6px; padding: 3px 10px; font-size: 11px;
+    }
+
+    /* SKILLS */
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .skill-group {
+      background: var(--bg2); border: 1px solid var(--border); border-radius: 14px; padding: 22px;
+    }
+    .skill-group-title { font-size: 12px; font-weight: 700; color: var(--accent2); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 14px; }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 7px; }
+    .skill-tag {
+      background: var(--bg3); border: 1px solid var(--tag-border);
+      color: var(--text); border-radius: 8px; padding: 4px 12px; font-size: 12px;
+    }
+
+    /* EDUCATION */
+    .edu-list { display: flex; flex-direction: column; gap: 14px; }
+    .edu-card {
+      background: var(--bg2); border: 1px solid var(--border); border-radius: 14px;
+      padding: 20px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+    }
+    .edu-degree { font-size: 14px; font-weight: 700; }
+    .edu-org { font-size: 13px; color: var(--muted); margin-top: 2px; }
+    .edu-year { font-size: 12px; color: var(--muted); white-space: nowrap; }
+    .edu-grade { font-size: 12px; color: var(--green); font-weight: 600; }
+
+    /* CONTACT */
+    .contact-section {
+      background: linear-gradient(135deg, rgba(124,106,247,0.08) 0%, rgba(56,189,248,0.06) 100%);
+      border: 1px solid var(--border); border-radius: 20px; padding: 50px;
+      text-align: center; max-width: 700px; margin: 0 auto;
+    }
+    .contact-links { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin-top: 28px; }
+    .contact-link {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--bg2); border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px 22px; color: var(--text); text-decoration: none; font-size: 14px; font-weight: 500;
+      transition: all 0.2s;
+    }
+    .contact-link:hover { border-color: var(--accent); color: var(--accent2); }
+
+    /* FOOTER */
+    footer {
+      text-align: center; padding: 30px; font-size: 12px; color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+
+    /* DIVIDER */
+    .divider { border: none; border-top: 1px solid var(--border); margin: 0; }
+
+    @media (max-width: 640px) {
+      nav { padding: 0 20px; }
+      .nav-links { gap: 16px; }
+      section { padding: 60px 20px; }
+      .contact-section { padding: 30px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">Meruva Pedda Babu</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="badge">
+    <span class="dot"></span>
+    Open to AI/ML Engineer Roles
+  </div>
+  <h1>Meruva Pedda Babu</h1>
+  <p class="hero-sub">
+    <span>AI Agentic Engineer</span> — building production LLM agents,<br>
+    RAG pipelines & multi-agent systems with LangChain, LangGraph & AWS Bedrock
+  </p>
+  <div class="hero-badges">
+    <span class="skill-pill">🤖 Agentic AI</span>
+    <span class="skill-pill">🦜 LangChain · LangGraph</span>
+    <span class="skill-pill">☁️ AWS Bedrock</span>
+    <span class="skill-pill">🧠 LLM Fine-Tuning</span>
+    <span class="skill-pill">🔍 RAG · Pinecone</span>
+    <span class="skill-pill">🐍 Python</span>
+  </div>
+  <div class="cta-row">
+    <a href="https://www.linkedin.com/in/meruva-peddababu-91ab95220/" target="_blank" class="btn btn-primary">
+      💼 LinkedIn Profile
+    </a>
+    <a href="https://github.com/MeruvaPeddababu" target="_blank" class="btn btn-outline">
+      🐙 GitHub
+    </a>
+    <a href="mailto:babupedda574@gmail.com" class="btn btn-outline">
+      ✉️ Email Me
+    </a>
+  </div>
+</div>
+
+<hr class="divider" />
+
+<!-- ABOUT + STATS -->
+<section id="about">
+  <div class="section-label">About</div>
+  <h2>10 Months. <span>Real Production AI.</span></h2>
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-num">10</div>
+      <div class="stat-label">Months at Palette.ai<br>(Intern → Full-Time)</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">6</div>
+      <div class="stat-label">Production AI Projects Shipped</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">40%</div>
+      <div class="stat-label">User Engagement Uplift</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">25%</div>
+      <div class="stat-label">LLM Helpfulness Gain (SFT+RLHF+DPO)</div>
+    </div>
+  </div>
+  <p style="color:var(--muted); max-width:680px; font-size:15px; line-height:1.8;">
+    I'm an AI Agentic Engineer at <strong style="color:var(--text);">Palette.ai</strong>, where I design and deploy
+    production LLM agents using LangChain, LangGraph, and AWS Bedrock. I joined as an intern and was promoted to
+    full-time after 6 months. My work spans Agentic AI systems, RAG pipelines, LLM fine-tuning (SFT, RLHF, DPO),
+    and end-to-end ML model deployment on AWS. I'm driven by building AI that creates measurable business impact.
+  </p>
+</section>
+
+<hr class="divider" />
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Experience</div>
+  <h2>Work <span>History</span></h2>
+  <div class="timeline">
+
+    <div class="job-card">
+      <div class="job-top">
+        <div class="job-company">Palette.ai <span class="job-badge">Current</span></div>
+        <div class="job-period">Aug 2025 – Present · 10 months</div>
+      </div>
+      <div class="job-role">AI Agentic Engineer · Intern → Full-Time</div>
+      <ul>
+        <li>Designed and deployed <strong>production LLM agents</strong> using LangChain &amp; LangGraph for task automation and workflow orchestration.</li>
+        <li>Built <strong>Onboarding Marketing Agent</strong> — multi-step LLM pipeline for personalized user onboarding &amp; content generation.</li>
+        <li>Developed <strong>News Article Agent</strong> — RAG-based NLP pipeline for real-time news summarization and analysis.</li>
+        <li>Integrated <strong>AWS Bedrock &amp; AgentCore</strong> for scalable, cloud-native agent deployment.</li>
+        <li>Promoted from Internship to Full-Time after 6 months based on delivery and impact.</li>
+      </ul>
+    </div>
+
+    <div class="job-card">
+      <div class="job-top">
+        <div class="job-company">OutlierAI</div>
+        <div class="job-period">Jan 2024 – May 2025</div>
+      </div>
+      <div class="job-role">AI Engineer · Freelance</div>
+      <ul>
+        <li>Built AI-driven recommendation system — <strong>40% engagement uplift</strong> &amp; <strong>15% sales increase</strong>.</li>
+        <li>Deployed end-to-end ML models — <strong>30% accuracy improvement</strong> &amp; <strong>20% efficiency gain</strong>.</li>
+        <li>Fine-tuned hyperparameters, achieving <strong>95% model accuracy</strong> and <strong>20% fewer prediction errors</strong>.</li>
+        <li>Standardized AI deployment review process, cutting cycle time by <strong>40%</strong>.</li>
+      </ul>
+    </div>
+
+    <div class="job-card">
+      <div class="job-top">
+        <div class="job-company">Earth 57 Street</div>
+        <div class="job-period">Jan 2024 – Mar 2024</div>
+      </div>
+      <div class="job-role">Machine Learning Engineer · Virtual Internship</div>
+      <ul>
+        <li>Contributed to SaaS-based ML solutions using Python, SQL, and Power BI.</li>
+        <li>Focused on model development and deployment pipelines for client analytics products.</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">Projects</div>
+  <h2>Key <span>Projects</span></h2>
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <div class="project-icon">🏢</div>
+      <div class="project-title">Palette HR System — Full-Stack AI-Powered HR Platform</div>
+      <div class="project-desc">Production-grade HR management system built at Palette.ai. Features AI-powered RAG chatbot for HR queries, employee hierarchy management, multi-level approval workflows, leave management, real-time notifications (SSE), and document storage on AWS S3/GCS. Full-stack with FastAPI backend and Next.js frontend.</div>
+      <div class="project-metric">🚀 Production system — deployed at Palette.ai</div>
+      <div class="project-tags">
+        <span class="tag">FastAPI</span>
+        <span class="tag">RAG</span>
+        <span class="tag">Next.js</span>
+        <span class="tag">PostgreSQL</span>
+        <span class="tag">LangChain</span>
+        <span class="tag">AWS S3</span>
+        <span class="tag">Docker</span>
+        <span class="tag">Alembic</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-icon">👗</div>
+      <div class="project-title">Virtual Try-On — AI Fashion Assistant</div>
+      <div class="project-desc">AI-powered virtual try-on application that lets users see how clothing and accessories look on them in real time using computer vision and pose estimation. Leverages deep learning models for garment overlay and body segmentation.</div>
+      <div class="project-metric">👁️ Real-time CV garment overlay</div>
+      <div class="project-tags">
+        <span class="tag">OpenCV</span>
+        <span class="tag">Computer Vision</span>
+        <span class="tag">Mediapipe</span>
+        <span class="tag">Segmentation</span>
+        <span class="tag">Deep Learning</span>
+        <span class="tag">Python</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-icon">📝</div>
+      <div class="project-title">Mini Blog Agent — Multi-Step LangChain + LangGraph</div>
+      <div class="project-desc">Autonomous AI agent for blog content creation, editing, and publishing. Multi-step LangGraph orchestration with FastAPI REST endpoints and MongoDB for agent state persistence. Deployed on AWS.</div>
+      <div class="project-metric">⚡ End-to-end Agentic AI deployment</div>
+      <div class="project-tags">
+        <span class="tag">LangChain</span>
+        <span class="tag">LangGraph</span>
+        <span class="tag">FastAPI</span>
+        <span class="tag">MongoDB</span>
+        <span class="tag">AWS</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-icon">👃</div>
+      <div class="project-title">Rhinoplastic Surgery AI Simulator</div>
+      <div class="project-desc">AI-assisted rhinoplasty simulation app that uses facial landmark detection and image morphing to preview nose reshaping outcomes before surgery. Helps surgeons and patients visualize post-operative results using deep learning and computer vision.</div>
+      <div class="project-metric">🏥 AI-assisted surgical planning</div>
+      <div class="project-tags">
+        <span class="tag">Mediapipe</span>
+        <span class="tag">Face Landmarks</span>
+        <span class="tag">OpenCV</span>
+        <span class="tag">Image Morphing</span>
+        <span class="tag">Deep Learning</span>
+        <span class="tag">Streamlit</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-icon">🧠</div>
+      <div class="project-title">Customer Support AI Agent — SFT + RLHF + DPO</div>
+      <div class="project-desc">Fine-tuned DeepSeek-7B on e-commerce customer support dialogues using Supervised Fine-Tuning, RLHF (PPO), and Direct Preference Optimization. Used LoRA adapters for memory-efficient training. Delivered safety-aligned, context-aware AI support agent.</div>
+      <div class="project-metric">✅ 25% improvement in helpfulness</div>
+      <div class="project-tags">
+        <span class="tag">DeepSeek-7B</span>
+        <span class="tag">LoRA</span>
+        <span class="tag">RLHF</span>
+        <span class="tag">DPO</span>
+        <span class="tag">HuggingFace</span>
+        <span class="tag">PPO</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-icon">🎙️</div>
+      <div class="project-title">AI Agent Voice-Based Language Translation</div>
+      <div class="project-desc">Real-time multilingual voice translation using speech recognition, NLP pipeline, and text-to-speech. LLM-based language understanding with WhisperFlow for speech input. Interactive Streamlit interface.</div>
+      <div class="project-metric">🌐 Real-time multilingual translation</div>
+      <div class="project-tags">
+        <span class="tag">WhisperFlow</span>
+        <span class="tag">NLP</span>
+        <span class="tag">TTS</span>
+        <span class="tag">LangChain</span>
+        <span class="tag">Streamlit</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">Skills</div>
+  <h2>Tech <span>Stack</span></h2>
+  <div class="skills-grid">
+
+    <div class="skill-group">
+      <div class="skill-group-title">🤖 GenAI & Agentic AI</div>
+      <div class="skill-tags">
+        <span class="skill-tag">LangChain</span>
+        <span class="skill-tag">LangGraph</span>
+        <span class="skill-tag">Agentic AI</span>
+        <span class="skill-tag">LLMs</span>
+        <span class="skill-tag">RAG</span>
+        <span class="skill-tag">Fine-Tuning</span>
+        <span class="skill-tag">Pinecone</span>
+        <span class="skill-tag">GraphDB</span>
+        <span class="skill-tag">Prompt Engineering</span>
+        <span class="skill-tag">Vector Embeddings</span>
+        <span class="skill-tag">OpenAI API</span>
+        <span class="skill-tag">HuggingFace</span>
+        <span class="skill-tag">WhisperFlow</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <div class="skill-group-title">☁️ Cloud & Deployment</div>
+      <div class="skill-tags">
+        <span class="skill-tag">AWS Bedrock</span>
+        <span class="skill-tag">AgentCore</span>
+        <span class="skill-tag">StrandsAgent</span>
+        <span class="skill-tag">AWS EC2</span>
+        <span class="skill-tag">AWS S3</span>
+        <span class="skill-tag">AWS SageMaker</span>
+        <span class="skill-tag">FastAPI</span>
+        <span class="skill-tag">MongoDB</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <div class="skill-group-title">🧬 ML & Deep Learning</div>
+      <div class="skill-tags">
+        <span class="skill-tag">PyTorch</span>
+        <span class="skill-tag">TensorFlow</span>
+        <span class="skill-tag">Scikit-Learn</span>
+        <span class="skill-tag">Keras</span>
+        <span class="skill-tag">CNNs</span>
+        <span class="skill-tag">RNNs</span>
+        <span class="skill-tag">LSTMs</span>
+        <span class="skill-tag">Transformers</span>
+        <span class="skill-tag">NLP</span>
+        <span class="skill-tag">Diffusers</span>
+        <span class="skill-tag">Feature Engineering</span>
+        <span class="skill-tag">Ensemble Learning</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <div class="skill-group-title">👁️ Computer Vision</div>
+      <div class="skill-tags">
+        <span class="skill-tag">OpenCV</span>
+        <span class="skill-tag">YOLO</span>
+        <span class="skill-tag">Detectron2</span>
+        <span class="skill-tag">Mediapipe</span>
+        <span class="skill-tag">OCR</span>
+        <span class="skill-tag">U-Net</span>
+        <span class="skill-tag">MobileNet</span>
+        <span class="skill-tag">Object Detection</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <div class="skill-group-title">🐍 Programming & Tools</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">SQL</span>
+        <span class="skill-tag">Power BI</span>
+        <span class="skill-tag">MongoDB</span>
+        <span class="skill-tag">NumPy</span>
+        <span class="skill-tag">Pandas</span>
+        <span class="skill-tag">Matplotlib</span>
+        <span class="skill-tag">Streamlit</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-label">Education</div>
+  <h2>Academic <span>Background</span></h2>
+  <div class="edu-list">
+
+    <div class="edu-card">
+      <div>
+        <div class="edu-degree">B.Tech in Computer Science & Engineering</div>
+        <div class="edu-org">Srinivasa Ramanujan Institute of Technology, Anathapuram, AP</div>
+      </div>
+      <div style="text-align:right;">
+        <div class="edu-year">2019 – 2023</div>
+        <div class="edu-grade">CGPA: 7.5 / 10</div>
+      </div>
+    </div>
+
+    <div class="edu-card">
+      <div>
+        <div class="edu-degree">Data Science Certification</div>
+        <div class="edu-org">Besant Technologies, Bengaluru</div>
+      </div>
+      <div class="edu-year">2023 – 2024</div>
+    </div>
+
+    <div class="edu-card">
+      <div>
+        <div class="edu-degree">IBM SPSS Certification</div>
+        <div class="edu-org">IBM — Predictive modeling & data visualization</div>
+      </div>
+      <div class="edu-year">July 2024</div>
+    </div>
+
+    <div class="edu-card">
+      <div>
+        <div class="edu-degree">GenAI & Multimodel Agents</div>
+        <div class="edu-org">Apollonius Computational Solutions Pvt. Ltd.</div>
+      </div>
+      <div class="edu-year">Sep – Dec 2024</div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- CONTACT -->
+<section id="contact" style="padding-bottom:100px;">
+  <div class="section-label">Contact</div>
+  <h2>Let's <span>Connect</span></h2>
+  <div class="contact-section">
+    <p style="color:var(--muted); font-size:15px; line-height:1.8; max-width:500px; margin:0 auto;">
+      I'm actively looking for <strong style="color:var(--text);">AI/ML Engineer or GenAI Engineer</strong> roles
+      in India (Bengaluru / Hyderabad / Remote). If you're hiring or want to collaborate, reach out!
+    </p>
+    <div class="contact-links">
+      <a href="mailto:babupedda574@gmail.com" class="contact-link">
+        ✉️ babupedda574@gmail.com
+      </a>
+      <a href="https://www.linkedin.com/in/meruva-peddababu-91ab95220/" target="_blank" class="contact-link">
+        💼 LinkedIn
+      </a>
+      <a href="https://github.com/MeruvaPeddababu" target="_blank" class="contact-link">
+        🐙 GitHub
+      </a>
+      <a href="tel:+919550643574" class="contact-link">
+        📞 +91 95506 43574
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Meruva Pedda Babu &nbsp;·&nbsp; AI Agentic Engineer &nbsp;·&nbsp; Bengaluru, India</p>
+</footer>
+
+</body>
+</html>
